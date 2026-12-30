@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qaseem.exe | Birthday Loading</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #03040d;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+#canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+}
+
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+    radial-gradient(circle at 20% 20%, #31115c, transparent 45%),
+    radial-gradient(circle at 80% 80%, #071c54, transparent 45%),
+    linear-gradient(135deg, #03040d, #090019, #020b1c);
+    background-size: 300% 300%;
+    animation: bgmove 15s infinite alternate;
+}
+
+@keyframes bgmove {
+    to { background-position: 100% 100%; }
+}
+
+.glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    z-index: -1;
+    animation: float 8s infinite alternate;
+}
+
+.g1 { background: #ff00d4; top: 0; left: -100px; }
+.g2 { background: #0055ff; bottom: 0; right: -100px; }
+
+@keyframes float {
+    to { transform: translate(150px, 100px); }
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.card {
+    width: 100%;
+    max-width: 800px;
+    padding: 45px 25px;
+    border: 1px solid #ffffff20;
+    border-radius: 30px;
+    background: #ffffff08;
+    backdrop-filter: blur(20px);
+    text-align: center;
+    box-shadow: 0 0 70px #7d00ff18;
+    animation: enter 1.5s ease;
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.top {
+    font-family: Orbitron, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #9f9dff;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(30px, 8vw, 65px);
+    font-weight: 900;
+    background: linear-gradient(90deg, #fff, #00eaff, #ff00c8, #fff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: neon 5s infinite linear;
+}
+
+@keyframes neon {
+    to { background-position: 300%; }
+}
+
+.name {
+    font-size: clamp(45px, 12vw, 100px);
+    font-weight: 900;
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff, 0 0 60px #006aff;
+    margin: 15px 0;
+    animation: namepulse 2s infinite alternate;
+}
+
+@keyframes namepulse {
+    to { text-shadow: 0 0 30px #00eaff, 0 0 100px #006aff; }
+}
+
+.desc {
+    color: #b8bad8;
+    line-height: 1.9;
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 14px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.box {
+    min-width: 90px;
+    padding: 20px 10px;
+    background: #ffffff09;
+    border: 1px solid #00eaff40;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00eaff10;
+}
+
+.box span {
+    display: block;
+    font-family: Orbitron, sans-serif;
+    font-size: 30px;
+    color: #00eaff;
+}
+
+.box small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+.status {
+    color: #ff7de4;
+    font-size: 13px;
+    margin: 20px;
+}
+
+button {
+    background: linear-gradient(90deg, #7200ff, #ff00bb);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 15px 30px;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 0 25px #a000ff40;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 40px #ff00bb80;
+}
+
+.hidden { display: none !important; }
+
+.birthday {
+    animation: reveal 2s ease;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.birthday h1 {
+    font-size: clamp(35px, 9vw, 80px);
+}
+
+.cake {
+    font-size: 75px;
+    animation: bounce 1s infinite alternate;
+    margin: 25px;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-15px) rotate(5deg); }
+}
+
+.wish {
+    font-size: 15px;
+    line-height: 2.2;
+    color: #dedbff;
+    margin: 25px auto;
+    max-width: 600px;
+}
+
+.footer {
+    font-family: Orbitron, sans-serif;
+    color: #666b9e;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 15px;
+    animation: fall 4s linear forwards;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 450px) {
+    .card { padding: 35px 15px; }
+    .box { min-width: 65px; }
+    .box span { font-size: 24px; }
+    .countdown { gap: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<canvas id="canvas"></canvas>
+
+<div class="container">
+<div class="card">
+
+<div class="top">SYSTEM MESSAGE // 2026</div>
+
+<h1>MISSION: BIRTHDAY</h1>
+
+<div class="name">QASEEM</div>
+
+<p class="desc">
+A legendary human was born.<br>
+A professional dost. A certified pagal.<br>
+Aaj uska system update hone wala hai. 😂
+</p>
+
+<div id="timerSection">
+
+<div class="countdown">
+<div class="box"><span id="d">00</span><small>DAYS</small></div>
+<div class="box"><span id="h">00</span><small>HOURS</small></div>
+<div class="box"><span id="m">00</span><small>MINUTES</small></div>
+<div class="box"><span id="s">00</span><small>SECONDS</small></div>
+</div>
+
+<div class="status" id="status">
+BIRTHDAY UNLOCKING SOON... 🎂
+</div>
+
+<button id="sound">🔊 ENABLE SYSTEM SOUND</button>
+</div>
+
+<div id="birthday" class="hidden birthday">
+
+<div class="cake">🎂</div>
+
+<h1>HAPPY BIRTHDAY</h1>
+
+<div class="name">QASEEM</div>
+
+<p class="wish">
+Congratulations bro! 😂<br><br>
+
+31 December ko paida hokar bhi
+New Year se pehle attention chahiye.<br><br>
+
+Allah tumhein hamesha khush rakhe,
+kamiyabi de aur tumhari life ko
+happiness se bhar de.<br><br>
+
+Dosti apni legendary rahe,
+aur teri bakchodi kabhi khatam na ho! 😂<br><br>
+
+<strong>Happy Birthday, Mere Bhai! 💙</strong><br><br>
+
+Aur haan... New Year ki party alag se deni hai! 🎆
+</p>
+
+<div class="cake">🎁 🎉 🥳</div>
+
+</div>
+
+<div class="footer">CREATED FOR A LEGEND // QASEEM</div>
+
+</div>
+</div>
+
+<script>
+const target = new Date("2026-12-31T00:00:00+05:00").getTime();
+
+const d = document.getElementById("d");
+const h = document.getElementById("h");
+const m = document.getElementById("m");
+const s = document.getElementById("s");
+
+let audio = null;
+let enabled = false;
+let last = -1;
+let unlocked = false;
+
+document.getElementById("sound").onclick = async () => {
+    try {
+        audio = new (window.AudioContext || window.webkitAudioContext)();
+        await audio.resume();
+        enabled = true;
+        document.getElementById("sound").textContent = "🔊 SOUND ENABLED";
+        tick();
+    } catch(e) {
+        alert("Sound is not available in this browser.");
+    }
+};
+
+function tick() {
+    if (!enabled || !audio) return;
+
+    let osc = audio.createOscillator();
+    let gain = audio.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = 750;
+
+    gain.gain.setValueAtTime(.06, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .12);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start();
+    osc.stop(audio.currentTime + .12);
+}
+
+function fireworks() {
+    for(let i=0; i<120; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+
+        c.style.left = Math.random()*100 + "vw";
+
+        c.style.background = [
+            "#00eaff","#ff00bb","#fff","#a855ff","#ffe066"
+        ][Math.floor(Math.random()*5)];
+
+        c.style.animationDuration = (3 + Math.random()*4)+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>c.remove(),8000);
+    }
+}
+
+function reveal() {
+    if(unlocked) return;
+    unlocked = true;
+
+    document.getElementById("timerSection").classList.add("hidden");
+    document.getElementById("birthday").classList.remove("hidden");
+
+    document.querySelector(".top").textContent = "SYSTEM UPDATE COMPLETE // HAPPY BIRTHDAY";
+
+    fireworks();
+    setInterval(fireworks, 6000);
+}
+
+function update() {
+    let diff = target - Date.now();
+
+    if(diff <= 0) {
+        d.textContent = h.textContent = m.textContent = s.textContent = "00";
+        reveal();
+        return;
+    }
+
+    let days = Math.floor(diff/86400000);
+    let hours = Math.floor(diff%86400000/3600000);
+    let mins = Math.floor(diff%3600000/60000);
+    let secs = Math.floor(diff%60000/1000);
+
+    d.textContent = String(days).padStart(2,"0");
+    h.textContent = String(hours).padStart(2,"0");
+    m.textContent = String(mins).padStart(2,"0");
+    s.textContent = String(secs).padStart(2,"0");
+
+    if(enabled && secs !== last) tick();
+    last = secs;
+}
+
+update();
+setInterval(update, 200);
+
+/* Animated particles */
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    particles = [];
+
+    for(let i=0;i<100;i++) {
+        particles.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            r:Math.random()*2,
+            speed:Math.random()*.5+.1
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = "#a9caff";
+        ctx.fill();
+
+        p.y -= p.speed;
+
+        if(p.y<0) {
+            p.y=canvas.height;
+            p.x=Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+
+window.addEventListener("resize",resize);
+</script>
+
+</body>
+</html>
